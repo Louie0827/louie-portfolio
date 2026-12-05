@@ -18,7 +18,8 @@
     <a class="brand" href="#home" aria-label="Louie Forinas home"><span class="brand-mark">LF</span><span>louie<span class="muted">.dev</span></span></a>
     <button class="menu-toggle icon-button" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-      <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+      <a href="#home" class="active" aria-current="page">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
     </nav>
     <div class="header-actions">
       <label class="sound-control" title="Toggle subtle interface sounds"><input type="checkbox" id="soundToggle"><span class="sound-icon">♪</span><span>Sound</span></label>
@@ -27,6 +28,7 @@
         <select id="themeSelect" class="theme-select" aria-label="Choose color theme"><option value="system">System</option><option value="dark">Dark</option><option value="light">Light</option></select>
       </div>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <main>
@@ -62,16 +64,31 @@
       <div class="section-heading"><span class="section-number">02</span><div><p class="eyebrow">SELECTED WORK</p><h2>Things I've <span class="muted">built.</span></h2></div><p class="heading-note">A few projects from ideas<br>to implementation.</p></div>
       <div class="project-grid">
         <article class="project-card project-featured">
-          <div class="project-visual visual-sidekonek"><div class="visual-top"><span>01 / WEB PLATFORM</span><span>2026</span></div><div class="mock-window"><div class="mock-bar"><i></i><i></i><i></i><span>sidekonek.ph</span></div><div class="mock-content"><div class="mock-title">Find work.<br><b>Make it happen.</b></div><div class="mock-pills"><span>Cleaning</span><span>Errands</span><span>Babysitting</span></div><div class="mock-job"><b>Aircon cleaning</b><span>₱500 · Nearby</span></div></div></div><span class="visual-label">LOCAL OPPORTUNITY, MADE SIMPLE</span></div>
-          <div class="project-info"><div><p class="project-type">COMMUNITY / JOB MATCHING</p><h3>SideKonek</h3><p>A local jobs platform that connects people who need help with people ready to take on small, nearby tasks and services.</p></div><div class="project-bottom"><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="project-link" href="https://github.com/" target="_blank" rel="noreferrer" aria-label="Add SideKonek project link">View project ↗</a></div></div>
+          <div class="project-visual visual-media">
+            <div class="visual-top"><span>01 / WEB PLATFORM</span><span>2026</span></div>
+            <div class="visual-frame">
+              <img class="project-photo project-photo-top" src="assets/projects/sidekonek.jpg" alt="SideKonek local gig and job matching web platform interface" loading="lazy">
+            </div>
+          </div>
+          <div class="project-info"><div><p class="project-type">COMMUNITY / JOB MATCHING</p><h3>SideKonek</h3><p>A local jobs platform that connects people who need help with people ready to take on small, nearby tasks and services.</p></div><div class="project-bottom"><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="project-link" href="https://github.com/Louie0827" target="_blank" rel="noreferrer" aria-label="View SideKonek on GitHub">View project ↗</a></div></div>
         </article>
         <article class="project-card">
-          <div class="project-visual visual-forest"><div class="visual-top"><span>02 / PROJECT</span><span>2026</span></div><div class="forest-art"><div class="sun"></div><div class="tree tree-one"></div><div class="tree tree-two"></div><div class="tree tree-three"></div><div class="forest-scan">FOREST / SHIELD</div></div><span class="visual-label">PROTECTING WHAT MATTERS</span></div>
-          <div class="project-info"><div><p class="project-type">ENVIRONMENT / TECHNOLOGY</p><h3>ForestShield</h3><p>Add a short explanation of ForestShield: its purpose, the problem it addresses, and what you contributed.</p></div><div class="project-bottom"><div class="tag-list"><span>ADD STACK</span><span>HERE</span></div><a class="project-link" href="https://github.com/" target="_blank" rel="noreferrer">View project ↗</a></div></div>
+          <div class="project-visual visual-media">
+            <div class="visual-top"><span>02 / PROJECT</span><span>2026</span></div>
+            <div class="visual-frame">
+              <img class="project-photo" src="assets/projects/forestshield.jpg" alt="ForestShield forest incident hub landing interface" loading="lazy">
+            </div>
+          </div>
+          <div class="project-info"><div><p class="project-type">ENVIRONMENT / TECHNOLOGY</p><h3>ForestShield</h3><p>A centralized forest incident hub where communities can observe, report, and coordinate follow-up to help protect forestry resources.</p></div><div class="project-bottom"><div class="tag-list"><span>Web App</span><span>Role-Based UI</span></div><a class="project-link" href="https://github.com/Louie0827" target="_blank" rel="noreferrer" aria-label="View ForestShield on GitHub">View project ↗</a></div></div>
         </article>
         <article class="project-card">
-          <div class="project-visual visual-findback"><div class="visual-top"><span>03 / WEB APP</span><span>2026</span></div><div class="findback-ui"><div class="findback-brand">find<span>back</span><small>LOST SOMETHING?</small></div><div class="lost-card"><span class="lost-icon">⌕</span><div><b>Search for an item</b><small>Keys, ID, gadgets and more</small></div><span>→</span></div><div class="lost-status"><i></i> ITEM RETURNED <i></i> CLAIM VERIFIED</div></div><span class="visual-label">A WAY BACK TO WHAT'S YOURS</span></div>
-          <div class="project-info"><div><p class="project-type">CAMPUS / LOST & FOUND</p><h3>FindBack</h3><p>A campus lost-and-found system where students and staff can report, search, and claim missing items with a clearer return process.</p></div><div class="project-bottom"><div class="tag-list"><span>JavaScript</span><span>Supabase</span><span>Web app</span></div><a class="project-link" href="https://github.com/" target="_blank" rel="noreferrer">View project ↗</a></div></div>
+          <div class="project-visual visual-media">
+            <div class="visual-top"><span>03 / WEB APP</span><span>2026</span></div>
+            <div class="visual-frame">
+              <img class="project-photo" src="assets/projects/findback.png" alt="FindBack lost and found management web application sign-in screen" loading="lazy">
+            </div>
+          </div>
+          <div class="project-info"><div><p class="project-type">CAMPUS / LOST & FOUND</p><h3>FindBack</h3><p>A campus lost-and-found system where students and staff can report, search, and claim missing items with a clearer return process.</p></div><div class="project-bottom"><div class="tag-list"><span>JavaScript</span><span>Supabase</span><span>Web app</span></div><a class="project-link" href="https://github.com/Louie0827" target="_blank" rel="noreferrer" aria-label="View FindBack on GitHub">View project ↗</a></div></div>
         </article>
       </div>
       <p class="edit-note"><span>✳</span> Replace each project link and update descriptions or technology tags to match your final work.</p>
@@ -105,8 +122,8 @@
 
     <section class="section-shell contact-section" id="contact">
       <div class="section-heading"><span class="section-number">05</span><div><p class="eyebrow">HAVE A PROJECT IN MIND?</p><h2>Let's make something <span class="muted">useful.</span></h2></div></div>
-      <div class="contact-box"><div><p class="eyebrow">GET IN TOUCH</p><h3>I'm open to learning,<br>collaborating, and opportunities.</h3></div><a class="button button-solid" href="mailto:your-email@example.com">Send me an email ↗</a></div>
-      <div class="social-row"><span>© 2026 LOUIE FORINAS</span><div><a href="https://github.com/" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="mailto:your-email@example.com">EMAIL ↗</a></div><a href="#home" class="back-top">BACK TO TOP ↑</a></div>
+      <div class="contact-box"><div><p class="eyebrow">GET IN TOUCH</p><h3>I'm open to learning,<br>collaborating, and opportunities.</h3></div><a class="button button-solid" href="mailto:symplouie.forinas@carsu.edu.ph">Send me an email ↗</a></div>
+      <div class="social-row"><span>© 2026 LOUIE FORINAS</span><div><a href="https://github.com/Louie0827" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://www.linkedin.com/in/louie-forinas-96a147326/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="mailto:symplouie.forinas@carsu.edu.ph">EMAIL ↗</a></div><a href="#home" class="back-top">BACK TO TOP ↑</a></div>
     </section>
   </main>
   <script src="js/script.js"></script>
