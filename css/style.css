@@ -826,64 +826,65 @@ h1 {
   color: #83b9e7;
 }
 
-.cert-empty {
-  border: 1px dashed var(--line);
-  padding: 25px;
-  display: flex;
-  align-items: center;
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
-.cert-icon {
-  width: 42px;
-  height: 42px;
+.cert-card {
+  background: var(--panel);
   border: 1px solid var(--line);
-  display: grid;
-  place-items: center;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 205px;
+  transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cert-card:hover {
+  border-color: var(--soft);
+  transform: translateY(-2px);
+}
+
+.cert-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 1.1px;
+  color: var(--muted);
+}
+
+.cert-card h3 {
   font-size: 20px;
-  flex-shrink: 0;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+  margin: 0 0 8px;
 }
 
-.cert-empty h3 {
-  margin: 0 0 5px;
-  font-size: 15px;
-}
-
-.cert-empty p {
+.cert-meta {
+  font: 10px 'DM Mono', monospace;
+  color: var(--muted);
   margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-  max-width: 650px;
 }
 
-.cert-empty code,
-.cert-guide code {
-  font: 10px 'DM Mono';
-  background: var(--panel2);
-  padding: 2px 5px;
-}
-
-.cert-count {
-  margin-left: auto;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.cert-guide {
-  margin-top: 25px;
+.cert-bottom {
   display: flex;
-  gap: 30px;
-  align-items: flex-start;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 
-.cert-guide ol {
-  display: flex;
-  gap: 30px;
-  flex-wrap: wrap;
-  margin: 0;
-  padding-left: 18px;
+.cert-badge {
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 0.7px;
   color: var(--muted);
-  font-size: 11px;
 }
 
 .contact-box {
@@ -905,6 +906,19 @@ h1 {
   letter-spacing: -0.06em;
   line-height: 1.2;
   margin: 0;
+}
+
+.contact-email {
+  font: 11px 'DM Mono', monospace;
+  color: var(--muted);
+  margin: 16px 0 0;
+}
+
+.contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 .social-row {
@@ -971,6 +985,9 @@ h1 {
   }
   .about-grid {
     gap: 7%;
+  }
+  .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1105,22 +1122,8 @@ h1 {
   .code-card {
     margin-top: 10px;
   }
-  .cert-empty {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-  .cert-count {
-    margin-left: 62px;
-  }
-  .cert-guide {
-    display: block;
-  }
-  .cert-guide ol {
-    margin-top: 12px;
-    display: block;
-  }
-  .cert-guide li {
-    margin: 8px 0;
+  .cert-grid {
+    grid-template-columns: 1fr;
   }
   .contact-box {
     align-items: flex-start;
@@ -1133,6 +1136,7 @@ h1 {
     order: 3;
     width: 100%;
     padding-top: 10px;
+    flex-wrap: wrap;
   }
   .back-top {
     margin-left: auto;

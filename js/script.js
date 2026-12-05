@@ -162,7 +162,7 @@ function playHoverTone() {
     oscillator.stop(audioContext.currentTime + 0.06);
   } catch (_) { /* Audio is optional; the site remains usable without it. */ }
 }
-document.querySelectorAll("a, button, select, .project-card").forEach(el => {
+document.querySelectorAll("a, button, select, .project-card, .cert-card").forEach(el => {
   el.addEventListener("mouseenter", playHoverTone);
 });
 
