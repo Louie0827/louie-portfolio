@@ -580,6 +580,8 @@ h1 {
 
 .project-card {
   min-width: 0;
+  position: relative;
+  cursor: pointer;
 }
 
 .project-featured {
@@ -719,9 +721,19 @@ h1 {
   transition: color 0.25s ease, border-color 0.25s ease;
 }
 
-.project-link:hover {
+.project-link:hover,
+.project-card:hover .project-link,
+.cert-card:hover .project-link {
   color: var(--text);
   border-bottom-color: var(--accent);
+}
+
+.project-card .project-link::after,
+.cert-card .project-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .edit-note {
@@ -833,6 +845,8 @@ h1 {
 }
 
 .cert-card {
+  position: relative;
+  cursor: pointer;
   background: var(--panel);
   border: 1px solid var(--line);
   padding: 24px;
@@ -912,13 +926,6 @@ h1 {
   font: 11px 'DM Mono', monospace;
   color: var(--muted);
   margin: 16px 0 0;
-}
-
-.contact-actions {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
 }
 
 .social-row {
