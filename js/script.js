@@ -144,11 +144,13 @@ positionNavIndicator(activeNavLink);
 
 // Optional subtle hover tone. Browsers only play audio after the visitor enables it.
 const soundToggle = document.getElementById("soundToggle");
+let soundEnabled = false;
 let audioContext;
 function playHoverTone() {
-  if (!soundToggle.checked) return;
+  if (!soundEnabled) return;
   try {
     audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (audioContext.state === "suspended") audioContext.resume();
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
     oscillator.type = "sine";
@@ -161,6 +163,13 @@ function playHoverTone() {
     oscillator.start();
     oscillator.stop(audioContext.currentTime + 0.06);
   } catch (_) { /* Audio is optional; the site remains usable without it. */ }
+}
+if (soundToggle) {
+  soundToggle.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+    if (soundEnabled) playHoverTone();
+  });
 }
 document.querySelectorAll("a, button, select, .project-card, .cert-card").forEach(el => {
   el.addEventListener("mouseenter", playHoverTone);
