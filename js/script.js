@@ -1,10 +1,48 @@
 const root = document.documentElement;
-const themeSelect = document.getElementById("themeSelect");
+const themeSwitch = document.getElementById("themeSwitch");
+const themeThumb = document.getElementById("themeThumb");
+const themeOptions = Array.from(document.querySelectorAll(".theme-option"));
 const savedTheme = localStorage.getItem("portfolio-theme") || "system";
-themeSelect.value = savedTheme;
-themeSelect.addEventListener("change", () => {
-  root.dataset.theme = themeSelect.value;
-  localStorage.setItem("portfolio-theme", themeSelect.value);
+
+function positionThemeThumb(activeOption) {
+  if (!themeSwitch || !themeThumb || !activeOption) return;
+  const switchRect = themeSwitch.getBoundingClientRect();
+  const optionRect = activeOption.getBoundingClientRect();
+  const offsetX = optionRect.left - switchRect.left - themeSwitch.clientLeft;
+  themeThumb.style.width = `${optionRect.width}px`;
+  themeThumb.style.transform = `translateX(${offsetX}px)`;
+  themeThumb.style.opacity = "1";
+}
+
+function applyTheme(value, persist = true) {
+  const validValue = ["system", "dark", "light"].includes(value) ? value : "system";
+  root.dataset.theme = validValue;
+  if (persist) {
+    localStorage.setItem("portfolio-theme", validValue);
+  }
+  let activeOption = themeOptions[0];
+  themeOptions.forEach(option => {
+    const selected = option.dataset.themeValue === validValue;
+    option.setAttribute("aria-checked", String(selected));
+    if (selected) activeOption = option;
+  });
+  positionThemeThumb(activeOption);
+}
+
+applyTheme(savedTheme, false);
+
+themeOptions.forEach((option, index) => {
+  option.addEventListener("click", () => {
+    applyTheme(option.dataset.themeValue);
+  });
+  option.addEventListener("keydown", event => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    const step = event.key === "ArrowRight" ? 1 : -1;
+    const nextOption = themeOptions[(index + step + themeOptions.length) % themeOptions.length];
+    nextOption.focus();
+    applyTheme(nextOption.dataset.themeValue);
+  });
 });
 
 const menuToggle = document.getElementById("menuToggle");
@@ -130,12 +168,16 @@ function requestScrollUpdate() {
 window.addEventListener("scroll", requestScrollUpdate, { passive: true });
 window.addEventListener("resize", () => {
   positionNavIndicator(hoveredNavLink || activeNavLink);
+  const currentThemeBtn = themeOptions.find(opt => opt.getAttribute("aria-checked") === "true");
+  positionThemeThumb(currentThemeBtn);
   requestScrollUpdate();
 });
 
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => {
     positionNavIndicator(hoveredNavLink || activeNavLink);
+    const currentThemeBtn = themeOptions.find(opt => opt.getAttribute("aria-checked") === "true");
+    positionThemeThumb(currentThemeBtn);
   });
 }
 
@@ -144,10 +186,24 @@ positionNavIndicator(activeNavLink);
 
 // Optional subtle hover tone. Browsers only play audio after the visitor enables it.
 const soundToggle = document.getElementById("soundToggle");
+const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
 let soundEnabled = false;
 let audioContext;
+let soundPulseTimer;
+
+function triggerSoundBars() {
+  if (!soundToggle) return;
+  soundToggle.classList.remove("is-playing");
+  void soundToggle.offsetWidth;
+  soundToggle.classList.add("is-playing");
+  clearTimeout(soundPulseTimer);
+  soundPulseTimer = setTimeout(() => {
+    soundToggle.classList.remove("is-playing");
+  }, 190);
+}
+
 function playHoverTone() {
-  if (!soundEnabled) return;
+  if (!soundEnabled || window.innerWidth <= 700 || !canHover.matches) return;
   try {
     audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
     if (audioContext.state === "suspended") audioContext.resume();
@@ -162,16 +218,24 @@ function playHoverTone() {
     gain.connect(audioContext.destination);
     oscillator.start();
     oscillator.stop(audioContext.currentTime + 0.06);
+    triggerSoundBars();
   } catch (_) { /* Audio is optional; the site remains usable without it. */ }
 }
+
 if (soundToggle) {
   soundToggle.addEventListener("click", () => {
     soundEnabled = !soundEnabled;
     soundToggle.setAttribute("aria-pressed", String(soundEnabled));
-    if (soundEnabled) playHoverTone();
+    if (soundEnabled) {
+      playHoverTone();
+    } else {
+      clearTimeout(soundPulseTimer);
+      soundToggle.classList.remove("is-playing");
+    }
   });
 }
-document.querySelectorAll("a, button, select, .project-card, .cert-card").forEach(el => {
+
+document.querySelectorAll("a, button, .project-card, .cert-card").forEach(el => {
   el.addEventListener("mouseenter", playHoverTone);
 });
 
