@@ -8,7 +8,7 @@ Built with a minimalist black-and-white design, the portfolio focuses on simplic
 
 Hi! I'm **Louie Forinas**, an aspiring developer passionate about technology, web development, and problem-solving. I enjoy learning new technologies and creating projects that provide practical solutions to real-world problems.
 
-## Built With
+## Languages & Frameworks
 
 **Programming Languages**
 - HTML5
