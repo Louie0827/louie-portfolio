@@ -590,14 +590,21 @@ h1 {
   pointer-events: none;
 }
 
-.profile-frame:hover #profileImage {
+.profile-frame.is-alt #profileImage {
   opacity: 0;
   transform: scale(1.03);
 }
 
-.profile-frame:hover .profile-photo-hover {
+.profile-frame.is-alt .profile-photo-hover {
   opacity: 1;
   transform: scale(1.03);
+}
+
+@media (max-width: 700px), (hover: none), (pointer: coarse) {
+  .profile-frame {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 .frame-corner {

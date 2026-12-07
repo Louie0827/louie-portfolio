@@ -235,12 +235,37 @@ if (soundToggle) {
   });
 }
 
-document.querySelectorAll("a, button, .project-card, .cert-card, .profile-frame").forEach(el => {
+document.querySelectorAll("a, button, .project-card, .cert-card").forEach(el => {
   el.addEventListener("mouseenter", playHoverTone);
 });
 
 // Show initials until a real profile image is added.
+const profileFrame = document.getElementById("profileFrame");
 const profileImage = document.getElementById("profileImage");
 const profilePlaceholder = document.getElementById("profilePlaceholder");
 profileImage.addEventListener("load", () => { profilePlaceholder.hidden = true; });
 if (profileImage.complete && profileImage.naturalWidth > 0) profilePlaceholder.hidden = true;
+
+if (profileFrame) {
+  let lastPointerType = "";
+  profileFrame.addEventListener("pointerdown", event => {
+    lastPointerType = event.pointerType || "";
+  });
+  profileFrame.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse" && window.innerWidth > 700) {
+      profileFrame.classList.add("is-alt");
+      playHoverTone();
+    }
+  });
+  profileFrame.addEventListener("pointerleave", event => {
+    if (event.pointerType === "mouse" && window.innerWidth > 700) {
+      profileFrame.classList.remove("is-alt");
+    }
+  });
+  profileFrame.addEventListener("click", () => {
+    if (lastPointerType !== "mouse" || window.innerWidth <= 700 || !canHover.matches) {
+      profileFrame.classList.toggle("is-alt");
+    }
+    lastPointerType = "";
+  });
+}
