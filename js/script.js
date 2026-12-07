@@ -235,7 +235,7 @@ if (soundToggle) {
   });
 }
 
-document.querySelectorAll("a, button, .project-card, .cert-card").forEach(el => {
+document.querySelectorAll("a, button, .project-card, .cert-card, .profile-frame").forEach(el => {
   el.addEventListener("mouseenter", playHoverTone);
 });
 
